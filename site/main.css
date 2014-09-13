@@ -93,8 +93,11 @@ nav.pages ul li a {
   text-decoration: none;
 }
 
+nav.pages ul li a:hover {
+  color: #9e0b0b;
+}
+
 nav.pages a.active {
-  //color: black;
   font-weight: bold;
 }
 
@@ -170,6 +173,10 @@ nav.projects ul li {
   overflow: hidden;
   border: 3px solid #b7b7b7;
   border-radius: 15px;
+}
+
+nav.projects ul li:hover {
+  border: 3px solid #9e0b0b;
 }
 
 nav.projects img {
