@@ -56,7 +56,7 @@ nav.pages::before {
   content: "";
   display: block;
   height: 13px;
-  border: 3px solid #b7b7b7;
+  border: 2px solid #b7b7b7;
   margin-right: 5px;
   border-bottom: none;
   border-radius: 15px 15px 0 0;
@@ -67,7 +67,7 @@ nav.pages::after {
   content: "";
   display: block;
   height: 13px;
-  border: 3px solid #b7b7b7;
+  border: 2px solid #b7b7b7;
   margin-right: 5px;
   border-top: none;
   border-radius: 0 0 15px 15px;
@@ -93,6 +93,11 @@ nav.pages ul li a {
   text-decoration: none;
 }
 
+nav.pages a.active {
+  //color: black;
+  font-weight: bold;
+}
+
 article {
   margin-left: 180px;
   padding-right: 15px;
@@ -103,7 +108,7 @@ article::before {
   content: "";
   display: block;
   height: 13px;
-  border: 3px solid #b7b7b7;
+  border: 2px solid #b7b7b7;
   border-bottom: none;
   border-radius: 15px 15px 0 0;
   margin-bottom: 10px;
@@ -114,14 +119,14 @@ article::after {
   clear: both;
   display: block;
   height: 13px;
-  border: 3px solid #b7b7b7;
+  border: 2px solid #b7b7b7;
   border-top: none;
   border-radius: 0 0 15px 15px;
 }
 
 section {
   padding: 0 20px;
-  margin-right: 290px;
+  margin-right: 275px;
 }
 
 section > *:first-child {
@@ -132,8 +137,10 @@ aside {
   display: block;
   margin-right: 15px;
   float: right;
-  width: 270px;
+  width: 250px;
   overflow: hidden;
+  border-left: 2px solid #eee;
+  padding-left: 15px;
 }
 
 aside img {
@@ -181,7 +188,7 @@ nav.projects img {
     width: 38%;
   }
   section {
-    margin-right: 40%;
+    margin-right: 42%;
   }
   nav.pages {
     width: 20%;
@@ -190,7 +197,16 @@ nav.projects img {
     margin-left: 21%;
   }
   header {
-    margin-left: 25%;
+    margin-left: 24%;
+  }
+}
+
+@media (max-width: 640px) {
+  aside {
+    display: none;
+  }
+  section {
+    margin: 0;
   }
 }
 
@@ -227,14 +243,11 @@ nav.projects img {
     margin: 10px;
     padding: 0;
   }
+  section {
+    padding: 0 2%;
+  }
   nav.projects {
     margin: 25px;
     text-align: center;
-  }
-  section {
-    margin: 0;
-  }
-  aside {
-    display: none;
   }
 }
