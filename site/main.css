@@ -242,7 +242,7 @@ nav.projects img {
     margin: 0;
   }
   nav.pages ul li {
-    display: inline;
+    display: inline-block;
     margin: 15px;
     line-height: 200%;
   }
