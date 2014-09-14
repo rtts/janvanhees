@@ -240,9 +240,10 @@ nav.projects img {
   }
   nav.pages ul {
     margin: 0;
+    display: inline;
   }
   nav.pages ul li {
-    display: inline-block;
+    display: inline;
     margin: 15px;
     line-height: 200%;
   }
