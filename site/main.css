@@ -63,6 +63,7 @@ nav.pages::before {
   margin-bottom: 10px;
 }
 
+/*
 nav.pages::after {
   content: "";
   display: block;
@@ -72,6 +73,7 @@ nav.pages::after {
   border-top: none;
   border-radius: 0 0 15px 15px;
 }
+*/
 
 nav.pages ul {
   list-style: none;
