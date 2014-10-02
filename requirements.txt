@@ -1,0 +1,8 @@
+Django==1.7
+Pillow==2.6.0
+django-admin-sortable==1.7.4
+django-ckeditor==4.4.6
+django-extensions==1.4.0
+django-grappelli==2.6.1
+psycopg2==2.5.4
+six==1.8.0
