@@ -2,8 +2,12 @@ import os
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
 BASE_DIR = os.path.dirname(os.path.dirname(__file__))
 
+try:
+    from project.local_settings import DEBUG
+except ImportError as e:
+    DEBUG = False
+
 SECRET_KEY            = '-pz6gbp2(=c$fme)#!)3$rqw*x))&92n3aml+hmvfakog6s$l)'
-DEBUG                 = True
 TEMPLATE_DEBUG        = DEBUG
 ALLOWED_HOSTS         = ['localhost', 'janvanhees.created.today', 'www.atelierjanvanhees.nl']
 STATIC_URL            = '/static/'
