@@ -25,7 +25,7 @@ class Project(Sortable):
 
     title = models.CharField(max_length=255)
     short_name = models.SlugField(unique=True)
-    icon = models.ImageField(upload_to=iconpath)
+    icon = models.ImageField(upload_to=iconpath, blank=True)
     categories = models.ManyToManyField("Category", blank=True, related_name="projects")
     description = RichTextField(blank=True)
 
