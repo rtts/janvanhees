@@ -24,7 +24,7 @@ class CategoryAdmin(SortableAdmin):
 
 class ProjectAdmin(SortableAdmin):
     prepopulated_fields = {"short_name": ("title",)}
-    list_display = ('title', categories, description)
+    list_display = ('title', 'short_name', categories, description)
     list_display_links = ('title',)
     list_filter = ('categories',)
     ordering = ['order']
