@@ -1,11 +1,25 @@
 #!/usr/bin/env python
 from r2src.deploy import *
 
-host = 'janvanhees.created.today'
-aliases = []
+setup_virtualenv('janvanhees')
 
-bootstrap()
+explain("Checking /srv/janvanhees")
+dir_exists('/srv/janvanhees') or abort("/srv/janvanhees doesn't exist!")
+done()
+
 upload()
-serve_statically(host, aliases)
 
-done('Deployment succeeded!')
+explain("Collecting static files...")
+with cd(abspath('django')):
+    vrun('janvanhees', './manage.py collectstatic')
+done()
+
+explain("Syncing database...")
+with cd(abspath('django')):
+    vrun('janvanhees', './manage.py syncdb')
+done()
+
+# We assume uwsgi and nginx are already running and configured
+sudo('killall uwsgi3.4')
+
+done('Deployment complete!')
