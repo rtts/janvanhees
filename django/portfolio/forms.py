@@ -17,16 +17,16 @@ class CategoryForm(forms.ModelForm):
             self.initial['projects'] = self.instance.projects.values_list('pk', flat=True)
 
             # The following results in the "+ button", however it triggers a 400 error...
-            # rel = ManyToManyRel(Project)
-            # self.fields['projects'].widget = RelatedFieldWidgetWrapper(self.fields['projects'].widget, rel, admin.site)
+            #rel = ManyToManyRel(Project)
+            #self.fields['projects'].widget = RelatedFieldWidgetWrapper(self.fields['projects'].widget, rel, admin.site)
     
     def save(self, *args, **kwargs):
-        super(CategoryForm, self).save(*args, **kwargs)
-        if self.instance.pk:
-            for project in self.instance.projects.all():
+        instance = super(CategoryForm, self).save(*args, **kwargs)
+        if instance.pk:
+            for project in instance.projects.all():
                 if project not in self.cleaned_data['projects']:
-                    self.instance.projects.remove(project)
+                    instance.projects.remove(project)
             for project in self.cleaned_data['projects']:
-                if project not in self.instance.projects.all():
-                    self.instance.projects.add(project)
-        return self.instance
+                if project not in instance.projects.all():
+                    instance.projects.add(project)
+        return instance

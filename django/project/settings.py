@@ -20,7 +20,8 @@ STATIC_URL            = "/static/"
 MEDIA_ROOT            = '/srv/janvanhees'
 MEDIA_URL             = "/media/"
 CKEDITOR_UPLOAD_PATH  = "uploads/"
-CKEDITOR_JQUERY_URL = '//ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js'
+CKEDITOR_JQUERY_URL   = '//ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js'
+TEMPLATE_DIRS         = [os.path.join(BASE_DIR, 'templates')]
 
 INSTALLED_APPS = (
     'ckeditor',

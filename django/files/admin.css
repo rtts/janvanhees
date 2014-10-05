@@ -1,5 +1,5 @@
 #header {
-    background: #C39AC9;
+    background: #9e0b0b;
     color: #fff;
 }
 
@@ -16,12 +16,12 @@
 }
 
 .module h2, .module caption, .inline-group h2 {
-    background: #C39AC9 url(../img/default-bg.gif) top left repeat-x;
+    background: #9e0b0b;
 }
 
 .module {
     margin-bottom: 10px;
-    mmargin-top: 100px;
+    margin-top: 10px;
 }
 
 input[type=text] {
