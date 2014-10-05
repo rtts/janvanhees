@@ -4,9 +4,9 @@ from adminsortable.models import Sortable
 from project.settings import MEDIA_ROOT
 
 def iconpath(instance, filename):
-    return '/'.join([MEDIA_ROOT, instance.short_name, filename])
+    return '/'.join([instance.short_name, filename])
 def photopath(instance, filename):
-    return '/'.join([MEDIA_ROOT, instance.project.short_name, filename])
+    return '/'.join([instance.project.short_name, filename])
 
 class Category(Sortable):
     name = models.CharField(max_length=255)
