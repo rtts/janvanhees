@@ -35,7 +35,7 @@
       <ul>
         {% for p in projects %}
         {% if p.icon %}
-        <li><a href="{{p.get_absolute_url}}?categorie={{category.short_name}}"><img src="{{p.icon.url}}" class="{% active p project %}"/></a></li>
+        <li class="{% active p project %}"><a href="{{p.get_absolute_url}}?categorie={{category.short_name}}"><img src="{{p.icon.url}}"/></a></li>
         {% endif %}
         {% endfor %}
       </ul>

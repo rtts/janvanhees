@@ -1,4 +1,4 @@
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render, redirect, get_object_or_404
 from portfolio.models import Category, Project
 
 def category(request, name='welkom'):
@@ -13,7 +13,10 @@ def category(request, name='welkom'):
 
 def project(request, name):
     project = get_object_or_404(Project, short_name=name)
-    category = Category.objects.get(short_name=request.GET.get('categorie', 'welkom'))
+    try:
+        category = Category.objects.get(short_name=request.GET.get('categorie', 'welkom'))
+    except Category.DoesNotExist:
+        category = Category.objects.get(short_name='welkom')
     projects = category.projects.all()
     categories = Category.objects.filter(visible_in_menu=True)
     return render(request, 'project.html', {
