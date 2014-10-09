@@ -93,6 +93,7 @@ nav.pages ul li {
 nav.pages ul li a {
   color: #999999;
   text-decoration: none;
+  text-transform: lowercase;
 }
 
 nav.pages ul li a:hover {

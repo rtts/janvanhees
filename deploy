@@ -16,7 +16,7 @@ done()
 
 explain("Syncing database...")
 with cd(abspath('django')):
-    vrun('janvanhees', './manage.py syncdb')
+    vrun('janvanhees', './manage.py migrate')
 done()
 
 # We assume uwsgi and nginx are already running and configured

@@ -1,5 +1,7 @@
+                                          |
 Beschrijving                              | Uren
 ------------------------------------------+-------
+                                          |
 Compileren en installeren van benodigde   |
 softwarepackages                          | 1.5
                                           |
@@ -9,4 +11,18 @@ Inrichten van de beheerdersomgeving       | 3
                                           |
 Virtuele omgeving overzetten naar         |
 de productieserver                        | 2
+                                          |
+HTML-templates maken (+ hulpfuncties)     | 2
+                                          |
+Opstellen van het URL schema              | 0.5
+                                          |
+Eerste versie van de code die de pagina's |
+genereert                                 | 1.5
+                                          |
+Verdere verfijningen van de beheerders-   |
+interface                                 | 1
+                                          |
+------------------------------------------+-------
+                                          |
+Voorlopig totaal                          | 13.5
                                           |
