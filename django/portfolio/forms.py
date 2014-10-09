@@ -17,8 +17,8 @@ class CategoryForm(forms.ModelForm):
             self.initial['projects'] = self.instance.projects.values_list('pk', flat=True)
 
             # The following results in the "+ button", however it triggers a 400 error...
-            #rel = ManyToManyRel(Project)
-            #self.fields['projects'].widget = RelatedFieldWidgetWrapper(self.fields['projects'].widget, rel, admin.site)
+            rel = ManyToManyRel(Project)
+            self.fields['projects'].widget = RelatedFieldWidgetWrapper(self.fields['projects'].widget, rel, admin.site)
     
     def save(self, *args, **kwargs):
         instance = super(CategoryForm, self).save(*args, **kwargs)

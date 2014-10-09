@@ -1,4 +1,5 @@
 from django.db import models
+from django.core.urlresolvers import reverse
 from ckeditor.fields import RichTextField
 from adminsortable.models import Sortable
 from project.settings import MEDIA_ROOT
@@ -11,7 +12,12 @@ def photopath(instance, filename):
 class Category(Sortable):
     name = models.CharField(max_length=255)
     short_name = models.SlugField(unique=True)
+    visible_in_menu = models.BooleanField(default=True)
     description = RichTextField(blank=True)
+    sidebar = RichTextField(blank=True)
+
+    def get_absolute_url(self):
+        return reverse('category', args=[self.short_name])
 
     def __str__(self):
         return self.name
@@ -28,6 +34,9 @@ class Project(Sortable):
     icon = models.ImageField(upload_to=iconpath, blank=True)
     categories = models.ManyToManyField("Category", blank=True, related_name="projects")
     description = RichTextField(blank=True)
+
+    def get_absolute_url(self):
+        return reverse('project', args=[self.short_name])
 
     def __str__(self):
         return self.title

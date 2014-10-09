@@ -1,3 +1,24 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
+from portfolio.models import Category, Project
 
-# Create your views here.
+def category(request, name='welkom'):
+    category = get_object_or_404(Category, short_name=name)
+    projects = category.projects.all()
+    categories = Category.objects.filter(visible_in_menu=True)
+    return render(request, 'category.html', {
+        'category': category,
+        'projects': projects,
+        'categories': categories
+        })
+
+def project(request, name):
+    project = get_object_or_404(Project, short_name=name)
+    category = Category.objects.get(short_name=request.GET.get('categorie', 'welkom'))
+    projects = category.projects.all()
+    categories = Category.objects.filter(visible_in_menu=True)
+    return render(request, 'project.html', {
+        'project': project,
+        'category': category,
+        'projects': projects,
+        'categories': categories
+        })

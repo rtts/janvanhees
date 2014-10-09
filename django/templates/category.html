@@ -1,0 +1,15 @@
+{% extends 'base.html'%}
+{% load static %}
+{% block content %}
+
+    <article>
+      
+      <aside>
+        {{category.sidebar|safe}}
+      </aside>
+
+      {{category.description|safe}}
+      
+    </article>
+
+{% endblock %}

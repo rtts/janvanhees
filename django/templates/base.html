@@ -1,0 +1,45 @@
+{% load static %}
+{% load active_object %}
+
+<!doctype html>
+<html>
+  <head>
+    <title>Atelier Jan van Hees {% block title %}{% endblock %}</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <!--[if lt IE 9]>
+        <script src="{% static 'html5shiv.min.js' %}"></script>
+    <![endif]-->
+    <link rel="stylesheet" type="text/css" href="{% static 'normalize.css' %}"/>
+    <link rel="stylesheet" type="text/css" href="{% static 'main.css' %}"/>
+  </head>
+  <body>
+
+    <header>
+      <h1>Atelier <b>Jan van Hees</b></h1>
+      <h2>Handgemaakte meubelen in edele houtsoorten</h2>
+    </header>
+
+    <nav class="pages">
+      <ul>
+        {% for cat in categories %}
+        <li><a href="{{cat.get_absolute_url}}" class="{% active cat category %}">{{cat.name}}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    {% block content %}
+    {% endblock %}
+
+    <nav class="projects">
+      <ul>
+        {% for p in projects %}
+        {% if p.icon %}
+        <li><a href="{{p.get_absolute_url}}?categorie={{category.short_name}}"><img src="{{p.icon.url}}" class="{% active p project %}"/></a></li>
+        {% endif %}
+        {% endfor %}
+      </ul>
+    </nav>
+
+  </body>
+</html>
