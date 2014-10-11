@@ -1,6 +1,8 @@
 from django.contrib import admin
 from django.utils.html import strip_tags
 from django.utils.text import Truncator
+from django.shortcuts import redirect
+from django.utils.safestring import mark_safe
 from adminsortable.admin import SortableAdmin
 from portfolio.models import Category, Project, Photo
 from portfolio.forms import CategoryForm
@@ -11,26 +13,47 @@ def categories(project):
     return ', '.join(project.categories.values_list('name', flat=True))
 def description(thing):
     return Truncator(strip_tags(thing.description)).words(50)
-def visible_on_site(prj):
+def visible(prj):
     if prj.icon:
-        return 'Yes'
+        return mark_safe('<img src="/static/admin/img/icon-yes.gif" alt="True">')
     else:
-        return 'No (icon missing)'
+        return mark_safe('<img src="/static/admin/img/icon-no.gif" alt="True">')
 
 class PhotoInline(admin.TabularInline):
     model = Photo
     extra = 0
 
-class CategoryAdmin(SortableAdmin):
+class FunkySaveAdmin(SortableAdmin):
+    '''
+    Redirects to admin when clicking the first save button,
+    redirects to new object on site when clicking the second
+    '''
+    def response_add(self, request, obj, post_url_continue=None):
+        if '_save' in request.POST:
+            return redirect(obj.get_absolute_url())
+        else:
+            return super(FunkySaveAdmin, self).response_add(request, obj, post_url_continue)
+
+    def response_change(self, request, obj):
+        if '_save' in request.POST:
+            return redirect(obj.get_absolute_url())
+        else:
+            return super(FunkySaveAdmin, self).response_change(request, obj)
+
+class CategoryAdmin(FunkySaveAdmin):
+    save_on_top = True
+    view_on_site = False
     form = CategoryForm
-    fields = ('name', 'short_name', 'visible_in_menu', 'projects', 'description', 'sidebar')
+    fields = ('name', 'short_name', 'visible', 'projects', 'description', 'sidebar')
     prepopulated_fields = {"short_name": ("name",)}
-    list_display = ('visible_in_menu', 'name', projects, description)
+    list_display = ('visible', 'name', projects, description)
     list_display_links = ('name',)
 
-class ProjectAdmin(SortableAdmin):
+class ProjectAdmin(FunkySaveAdmin):
+    save_on_top = True
+    view_on_site = False
     prepopulated_fields = {"short_name": ("title",)}
-    list_display = (visible_on_site, 'title', 'short_name', categories, description)
+    list_display = (visible, 'title', 'short_name', categories, description)
     list_display_links = ('title',)
     list_filter = ('categories',)
     ordering = ['order']

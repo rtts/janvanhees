@@ -12,7 +12,7 @@ def photopath(instance, filename):
 class Category(Sortable):
     name = models.CharField(max_length=255)
     short_name = models.SlugField(unique=True)
-    visible_in_menu = models.BooleanField(default=True)
+    visible = models.BooleanField(default=True)
     description = RichTextField(blank=True)
     sidebar = RichTextField(blank=True)
 

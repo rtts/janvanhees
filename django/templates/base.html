@@ -1,5 +1,6 @@
 {% load static %}
 {% load active_object %}
+{% load admin_urls %}
 
 <!doctype html>
 <html>
@@ -25,6 +26,9 @@
         {% for cat in categories %}
         <li><a href="{{cat.get_absolute_url}}" class="{% active cat category %}">{{cat.name}}</a></li>
         {% endfor %}
+        {% if request.user.is_authenticated %}
+        <li><a href="{% url 'admin:portfolio_category_add' %}" class="add_category" title="Add Category">+</a></li>
+        {% endif %}
       </ul>
     </nav>
 
@@ -38,6 +42,9 @@
         <li class="{% active p project %}"><a href="{{p.get_absolute_url}}?categorie={{category.short_name}}"><img src="{{p.icon.url}}"/></a></li>
         {% endif %}
         {% endfor %}
+        {% if request.user.is_authenticated %}
+        <li><a href="{% url 'admin:portfolio_project_add' %}" class="add_project" title="Add Project">+</a></li>
+        {% endif %}
       </ul>
     </nav>
 
