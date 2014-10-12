@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block extrahead %}
-    <link rel="stylesheet" type="text/css" href="{% static 'bjqs.css' %}"/>
+    <link rel="stylesheet" type="text/css" href="{% static 'slick.css' %}"/>
 {% endblock %}
 
 {% block content %}
@@ -16,31 +16,26 @@
         {% endif%}
       </aside>
       <section>
-        <div id="slider">
-          <ul class="bjqs">
-            {% for f in project.photos.all %}
-            <li><img src="{{f.source.url}}" title="{{f.caption}}"></li>
-            {% endfor %}
-          </ul>
+        <div class="slider">
+          {% for f in project.photos.all %}
+          <div style="height: 400px; background-repeat: no-repeat; background-image: url('{{f.source.url}}'); background-size: contain; background-position: center;">
+          </div>
+          {% endfor %}
         </div>
       </section>
     </article>
 {% endblock %}
 
 {% block extrascript %}
-    <script src="{% static 'bjqs-1.3.min.js' %}"></script>
+    <script src="{% static 'slick.js' %}"></script>
     <script>
-      $(function() {
-        $('#slider').bjqs({
-          animtype    : 'slide',
-          prevtext    : '<',
-          nexttext    : '>',
-          height      : 800,
-          width       : 1200,
-          responsive  : true,
-          automatic: false
+      $(document).ready(function(){
+        $('.slider').slick({
+          infinite: false,
+          arrows: true,
+          dots: true,
+          adaptiveHeight: true
         });
-        $(window).trigger('resize');
       });
     </script>
 {% endblock %}
