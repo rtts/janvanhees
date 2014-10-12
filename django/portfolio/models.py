@@ -1,4 +1,5 @@
 from django.db import models
+from django.core.exceptions import ValidationError
 from django.core.urlresolvers import reverse
 from ckeditor.fields import RichTextField
 from adminsortable.models import Sortable
@@ -17,10 +18,21 @@ class Category(Sortable):
     sidebar = RichTextField(blank=True)
 
     def get_absolute_url(self):
-        return reverse('category', args=[self.short_name])
+        if self.short_name == 'welkom':
+            return '/'
+        else:
+            return reverse('category', args=[self.short_name])
+
+    def delete(self, *args, **kwargs):
+        '''
+        Prevent deletion of 'welkom' category
+        '''
+        if not self.short_name == 'welkom':
+            super(Sortable, self).delete(*args, **kwargs)
 
     def __str__(self):
         return self.name
+
     class Meta(Sortable.Meta):
         verbose_name_plural = "categories"
         pass
@@ -40,6 +52,7 @@ class Project(Sortable):
 
     def __str__(self):
         return self.title
+
     class Meta(Sortable.Meta):
         pass
 

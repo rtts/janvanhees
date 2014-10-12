@@ -4,7 +4,15 @@
 }
 
 #branding h1 {
-    color: #fff;
+    color: white;
+}
+
+#branding h1 a {
+  color: white !important;
+}
+
+#branding h1 a:hover {
+  text-decoration: underline;
 }
 
 #content {

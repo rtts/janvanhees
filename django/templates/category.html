@@ -1,5 +1,6 @@
 {% extends 'base.html'%}
 {% load static %}
+
 {% block content %}
 
     <article>
@@ -10,6 +11,13 @@
 
       <section>
         {{category.description|safe}}
+
+        <p>
+          {% if request.user.is_authenticated %}
+          <a href="{% url 'admin:portfolio_category_change' category.pk %}" title="Edit this page"><img src="{% static 'edit.png' %}" width="24" height="24"></a>
+          {% endif%}
+        </p>
+
       </section>
 
     </article>

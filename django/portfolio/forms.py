@@ -1,16 +1,22 @@
 from django import forms
+from django.core.exceptions import ValidationError
 from django.contrib import admin
 from django.db.models.fields.related import ManyToManyRel
 from django.contrib.admin.widgets import RelatedFieldWidgetWrapper
 from portfolio.models import Category, Project
 
-# Most of the following is courtesy of
-# http://www.lasolution.be/blog/related-manytomanyfield-django-admin-site.html
-
 class CategoryForm(forms.ModelForm):
 
     projects = forms.ModelMultipleChoiceField(Project.objects.all(), required=False)
 
+    def clean_short_name(self):
+        if self.instance.short_name == 'welkom' and self.cleaned_data['short_name'] != 'welkom':
+            raise ValidationError("You're not allowed to rename the 'welkom' page")
+        else:
+            return self.cleaned_data['short_name']
+
+    # Most of the following is courtesy of
+    # http://www.lasolution.be/blog/related-manytomanyfield-django-admin-site.html
     def __init__(self, *args, **kwargs):
         super(CategoryForm, self).__init__(*args, **kwargs)
         if self.instance.pk:

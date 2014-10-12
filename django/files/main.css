@@ -46,6 +46,11 @@ header h1 {
   margin: 0;
 }
 
+header h1 a {
+  text-decoration: none;
+  color: #9e0b0b;
+}
+
 header h1 b {
   font-weight: bold;
   letter-spacing: 0;

@@ -1,4 +1,5 @@
 from django.contrib import admin
+from django.contrib import messages
 from django.utils.html import strip_tags
 from django.utils.text import Truncator
 from django.shortcuts import redirect
@@ -48,6 +49,12 @@ class CategoryAdmin(FunkySaveAdmin):
     prepopulated_fields = {"short_name": ("name",)}
     list_display = ('visible', 'name', projects, description)
     list_display_links = ('name',)
+
+    def has_delete_permission(self, request, obj=None):
+        if obj and obj.short_name == 'welkom':
+            return False
+        else:
+            return True
 
 class ProjectAdmin(FunkySaveAdmin):
     save_on_top = True

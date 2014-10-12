@@ -1,6 +1,5 @@
 {% load static %}
 {% load active_object %}
-{% load admin_urls %}
 
 <!doctype html>
 <html>
@@ -17,7 +16,7 @@
   <body>
 
     <header>
-      <h1>Atelier <b>Jan van Hees</b></h1>
+      <h1><a href="/">Atelier <b>Jan van Hees</b></a></h1>
       <h2>Handgemaakte meubelen in edele houtsoorten</h2>
     </header>
 
@@ -27,7 +26,7 @@
         <li><a href="{{cat.get_absolute_url}}" class="{% active cat category %}">{{cat.name}}</a></li>
         {% endfor %}
         {% if request.user.is_authenticated %}
-        <li><a href="{% url 'admin:portfolio_category_add' %}" class="add_category" title="Add Category">+</a></li>
+        <li><a href="{% url 'admin:portfolio_category_add' %}" class="add_category" title="Add a new category">+</a></li>
         {% endif %}
       </ul>
     </nav>
@@ -43,7 +42,7 @@
         {% endif %}
         {% endfor %}
         {% if request.user.is_authenticated %}
-        <li><a href="{% url 'admin:portfolio_project_add' %}" class="add_project" title="Add Project">+</a></li>
+        <li><a href="{% url 'admin:portfolio_project_add' %}" class="add_project" title="Add a new project">+</a></li>
         {% endif %}
       </ul>
     </nav>
