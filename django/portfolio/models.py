@@ -59,6 +59,6 @@ class Project(Sortable):
 class Photo(Sortable):
     source = models.ImageField(upload_to=photopath)
     caption = models.CharField(max_length=255, blank=True)
-    project = models.ForeignKey('Project')
+    project = models.ForeignKey('Project', related_name='photos')
     def __str__(self):
         return self.source.url

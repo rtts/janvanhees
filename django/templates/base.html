@@ -12,6 +12,7 @@
     <![endif]-->
     <link rel="stylesheet" type="text/css" href="{% static 'normalize.css' %}"/>
     <link rel="stylesheet" type="text/css" href="{% static 'main.css' %}"/>
+    {% block extrahead %}{% endblock %}
   </head>
   <body>
 
@@ -47,5 +48,8 @@
       </ul>
     </nav>
 
+
+    <script src="{% static 'jquery.min.js' %}"></script>
+    {% block extrascript %}{% endblock %}
   </body>
 </html>
