@@ -37,6 +37,21 @@
 .slick-next { right: -25px; }
 .slick-next:before { content: "\2192"; }
 
+.vorige, .volgende {
+  position: absolute;
+  bottom: -25px;
+  z-index: 10;
+}
+
+.volgende {
+  right: 0;
+}
+
+.slick-disabled {
+  display: none !important;
+}
+
+
 /* Dots */
 .slick-slider { margin-bottom: 30px; }
 

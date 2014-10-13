@@ -5,6 +5,12 @@ body {
   margin: 0 auto;
 }
 
+a:link, a:visited {
+  color: #9e0b0b;
+  text-decoration: none;
+  font-weight: bold;
+}
+
 a.add_category {
   background: #9e0b0b;
   color: white !important;
@@ -119,6 +125,7 @@ nav.pages ul li a {
   color: #999999;
   text-decoration: none;
   text-transform: lowercase;
+  font-weight: normal;
 }
 
 nav.pages ul li a:hover {
