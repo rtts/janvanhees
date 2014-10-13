@@ -6,24 +6,27 @@
 {% endblock %}
 
 {% block content %}
-    <article>
-      <aside>
-        {{project.description|safe}}
-        {% if request.user.is_authenticated %}
-        <p>
-          <a href="{% url 'admin:portfolio_project_change' project.pk %}" title="Edit this page"><img src="{% static 'edit.png' %}" width="24" height="24"></a>
-        </p>
-        {% endif%}
-      </aside>
-      <section>
-        <div class="slider">
-          {% for f in project.photos.all %}
-          <div style="height: 400px; background-repeat: no-repeat; background-image: url('{{f.source.url}}'); background-size: contain; background-position: center;">
+      <article>
+        <section>
+          <div class="slider">
+            {% for f in project.photos.all %}
+            <div class="photo" style="background-image: url('{{f.source.url}}');">
+              <div class="dummy"></div>
+            </div>
+            {% endfor %}
           </div>
-          {% endfor %}
-        </div>
-      </section>
-    </article>
+        </section>
+      </article>
+      <aside>
+        <section>
+          {{project.description|safe}}
+          {% if request.user.is_authenticated %}
+          <p>
+            <a href="{% url 'admin:portfolio_project_change' project.pk %}" title="Edit this page"><img src="{% static 'edit.png' %}" width="24" height="24"></a>
+          </p>
+          {% endif%}
+        </section>
+      </aside>
 {% endblock %}
 
 {% block extrascript %}

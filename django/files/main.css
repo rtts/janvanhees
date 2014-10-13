@@ -1,14 +1,28 @@
 body {
   font-family: Verdana,Arial,Helvetica,sans-serif;
   font-size: 14px;
+  color: #666;
   max-width: 1200px;
   margin: 0 auto;
+  padding: 15px;
 }
 
 a:link, a:visited {
   color: #9e0b0b;
   text-decoration: none;
   font-weight: bold;
+}
+
+.photo {
+  display: inline-block;
+  width: 100%;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+}
+
+.dummy {
+  padding-top: 66%;
 }
 
 a.add_category {
@@ -77,7 +91,6 @@ header h2 {
 
 nav.pages {
   clear: both;
-  margin-left: 8px;
   margin-bottom: 15px;
   width:170px;
   float: left;
@@ -88,23 +101,10 @@ nav.pages::before {
   display: block;
   height: 13px;
   border: 2px solid #b7b7b7;
-  margin-right: 5px;
   border-bottom: none;
   border-radius: 15px 15px 0 0;
   margin-bottom: 10px;
 }
-
-/*
-nav.pages::after {
-  content: "";
-  display: block;
-  height: 13px;
-  border: 2px solid #b7b7b7;
-  margin-right: 5px;
-  border-top: none;
-  border-radius: 0 0 15px 15px;
-}
-*/
 
 nav.pages ul {
   list-style: none;
@@ -136,13 +136,11 @@ nav.pages a.active {
   font-weight: bold;
 }
 
-article {
+.wrapper {
   margin-left: 180px;
-  padding-right: 15px;
-  color: #666;
 }
 
-article::before {
+.wrapper::before {
   content: "";
   display: block;
   height: 13px;
@@ -152,7 +150,7 @@ article::before {
   margin-bottom: 10px;
 }
 
-article::after {
+.wrapper::after {
   content: "";
   clear: both;
   display: block;
@@ -162,23 +160,28 @@ article::after {
   border-radius: 0 0 15px 15px;
 }
 
-section {
-  padding: 0 20px;
-  margin-right: 275px;
+article {
+  margin-right: -280px;
+  float: left;
+  width: 100%;
 }
 
-section > *:first-child {
+article section {
+  padding-right: 295px;
+  padding-left: 20px;
+}
+
+section > *:first-child, aside > *:first-child {
   margin-top: 0;
 }
 
 aside {
   display: block;
-  margin-right: 15px;
   float: right;
-  width: 250px;
+  width: 248px;
+  padding: 0 15px;
   overflow: hidden;
   border-left: 2px solid #eee;
-  padding-left: 15px;
 }
 
 aside img {
@@ -222,37 +225,48 @@ nav.projects img {
   top: -15%;
 }
 
-@media (max-width: 850px) {
+@media (max-width: 900px) {
   header h2 {
     display: none;
   }
-  aside {
-    width: 38%;
-  }
-  section {
-    margin-right: 42%;
+  header {
+    margin-left: 170px;
   }
   nav.pages {
-    width: 20%;
+    width: 140px;
   }
-  article, nav.projects {
-    margin-left: 21%;
+  .wrapper {
+    margin-left: 150px;
   }
-  header {
-    margin-left: 24%;
+  article {
+    margin-right: -200px;
+  }
+  article section {
+    padding-right: 215px;
+  }
+  aside {
+    width: 168px;
+  }
+  nav.projects {
+    margin-left: 150px;
+  }
+  .slick-dots {
+    display: none !important;
   }
 }
 
 @media (max-width: 640px) {
-  aside {
-    display: none;
+  body {
+    padding: 5px;
   }
-  section {
-    margin: 0;
+  nav.pages::after {
+    content: "";
+    display: block;
+    height: 13px;
+    border: 2px solid #b7b7b7;
+    border-top: none;
+    border-radius: 0 0 15px 15px;
   }
-}
-
-@media (max-width: 500px) {
   header {
     margin: 10px;
     height: auto;
@@ -264,7 +278,6 @@ nav.projects img {
   nav.pages {
     float: none;
     width: auto;
-    margin: 10px;
     text-align: center;
   }
   nav.pages::before {
@@ -282,13 +295,44 @@ nav.projects img {
     margin: 15px;
     line-height: 200%;
   }
-  article {
-    margin: 10px;
-    padding: 0;
+
+  .wrapper {
+    margin-left: 0;
   }
+
+  article section {
+    padding-right: 0;
+  }
+
   section {
-    padding: 0 2%;
+    padding: 0 10px !important;
   }
+
+  aside {
+    border: none;
+    padding: 15px 0;
+    width: 100%;
+  }
+
+  article::after {
+    content: "";
+    display: block;
+    height: 13px;
+    border: 2px solid #b7b7b7;
+    border-top: none;
+    border-radius: 0 0 15px 15px;
+  }
+
+  aside::before {
+    content: "";
+    display: block;
+    height: 13px;
+    border: 2px solid #b7b7b7;
+    border-bottom: none;
+    border-radius: 15px 15px 0 0;
+    margin-bottom: 10px;
+  }
+
   nav.projects {
     margin: 25px;
     text-align: center;
