@@ -87,7 +87,7 @@ header h2 {
   right: 0;
   bottom: 0;
   margin-bottom: 4px;
-//  letter-spacing: -0.5px;
+  letter-spacing: 0.5px;
 }
 
 nav.pages {
