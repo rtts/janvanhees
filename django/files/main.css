@@ -82,12 +82,12 @@ header h1 b {
 header h2 {
   font-weight: normal;
   color: #b7b7b7;
-  font-size: 15px;
+  font-size: 14px;
   position: absolute;
   right: 0;
   bottom: 0;
   margin-bottom: 4px;
-  letter-spacing: -0.5px;
+//  letter-spacing: -0.5px;
 }
 
 nav.pages {
