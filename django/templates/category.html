@@ -3,7 +3,7 @@
 
 {% block content %}
       <article>
-        <section>
+        <section style="padding-right: 20px">
           {{category.description|safe}}
           <p>
             {% if request.user.is_authenticated %}
@@ -12,9 +12,11 @@
           </p>
         </section>
       </article>
+      {% comment %}
       <aside>
         <section>
           {{category.sidebar|safe}}
         </section>
       </aside>
+      {% endcomment %}
 {% endblock %}

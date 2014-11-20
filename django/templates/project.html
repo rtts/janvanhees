@@ -12,6 +12,7 @@
             {% for f in project.photos.all %}
             <div class="photo" style="background-image: url('{{f.source.url}}');">
               <div class="dummy"></div>
+              <div class="caption">{{f.caption}}</div>
             </div>
             {% endfor %}
           </div>
