@@ -1,0 +1,12 @@
+#!/bin/bash -e
+
+cd /srv/janvanhees/icons
+
+find -type f | while read file
+               do
+                   if [ `identify -format "%w" "$file"` -gt 128 -a `identify -format "%h" "$file"` -gt 128 ]
+                   then
+                       echo Downsizing "$file" from `identify -format "%wx%h" "$file"` to 128x128
+                       convert -resize '128x128^' -gravity center -crop '128x128+0+0' +repage "$file" "$file"
+                   fi
+               done
