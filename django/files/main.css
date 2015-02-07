@@ -222,11 +222,8 @@ nav.projects ul li:hover, nav.projects ul li.active {
 }
 
 nav.projects img {
-  max-width: 175%;
-  max-height: 175%;
-  position: relative;
-  left: -15%;
-  top: -15%;
+  width: 100%;
+  height: 100%;
 }
 
 @media (max-width: 900px) {

@@ -6,7 +6,7 @@ from adminsortable.models import Sortable
 from project.settings import MEDIA_ROOT
 
 def iconpath(instance, filename):
-    return '/'.join([instance.short_name, filename])
+    return '/'.join(['icons', instance.short_name, filename])
 def photopath(instance, filename):
     return '/'.join([instance.project.short_name, filename])
 
