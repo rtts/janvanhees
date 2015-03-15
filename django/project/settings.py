@@ -5,9 +5,10 @@ import os
 BASE_DIR = os.path.dirname(os.path.dirname(__file__))
 
 try:
-    from project.local_settings import DEBUG
-except ImportError as e:
+    import uwsgi
     DEBUG = False
+except ImportError:
+    DEBUG = True
 
 SECRET_KEY            = '-pz6gbp2(=c$fme)#!)3$rqw*x))&92n3aml+hmvfakog6s$l)'
 TEMPLATE_DEBUG        = DEBUG
@@ -16,10 +17,10 @@ STATIC_URL            = '/static/'
 GRAPPELLI_ADMIN_TITLE = 'Jan van Hees Administration'
 ROOT_URLCONF          = 'project.urls'
 WSGI_APPLICATION      = 'project.wsgi.application'
-STATIC_ROOT           = os.path.join(BASE_DIR, "static")
+STATIC_ROOT           = '/srv/janvanhees/static'
 STATICFILES_DIRS      = (os.path.join(BASE_DIR, "files"),)
 STATIC_URL            = "/static/"
-MEDIA_ROOT            = '/srv/janvanhees'
+MEDIA_ROOT            = '/srv/janvanhees/media'
 MEDIA_URL             = "/media/"
 CKEDITOR_UPLOAD_PATH  = "uploads/"
 CKEDITOR_JQUERY_URL   = '//ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js'
@@ -70,7 +71,7 @@ CKEDITOR_CONFIGS = {
     'default': {
         'autoGrow_onStartup': True,
         'forcePasteAsPlainText': True,
-        'contentsCss': '/static/main.css', # sorry, should've computed this                                                                        
+        'contentsCss': '/static/main.css', # sorry, should've computed this
         'toolbar_Full': [
             ['Format', 'Bold', 'Italic', 'Underline', 'RemoveFormat'],
             ['Link', 'Image', 'Blockquote', 'Table', 'HorizontalRule'],

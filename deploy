@@ -1,23 +1,39 @@
 #!/usr/bin/env python
 from fabric.api import *
-from fabric.colors import green
+from fabric.contrib.files import exists
+from fabric.colors import red
 
-env.host_string = 'rtts.eu'
+project_name = 'janvanhees'
+env.host_string = 'atelierjanvanhees.nl'
+
+# Transfer files
+print(red('\nTransferring files...', bold=True))
 env.user = 'www'
-django_root = '/home/www/janvanhees'
-virtualenv = 'janvanhees'
+local('rsync -av --delete django/ %s@%s:%s' % (env.user, env.host_string, project_name))
 
-# Transport the files
-local('rsync -av --delete django/ www@rtts.eu:janvanhees')
+# Initialize virtualenv
+print(red('\nCreating the Python 3 virtualenv...', bold=True))
+if not exists('.virtualenvs/%s' % project_name):
+    run('mkvirtualenv -p /usr/bin/python3 %s' % project_name)
+with cd(project_name):
+    with prefix('workon %s' % project_name):
+        run('pip install -r requirements.txt')
 
-# Collect static files & sync database
-with cd(django_root):
-    with prefix('workon %s' % virtualenv):
-        run('yes yes | ./manage.py collectstatic')
+        # Django householding
+        print(red('\nRunning Django household commands', bold=True))
         run('./manage.py migrate')
+        run('mkdir -p /srv/%s' % project_name)
+        run('yes yes | ./manage.py collectstatic')
 
-# Reload uwsgi
+# Place config files
+print(red('\n(Re)placing config files...', bold=True))
 env.user = 'origin'
-sudo('killall -SIGHUP uwsgi3.4')
+put('uwsgi.ini', '/etc/uwsgi.d/%s.ini' % project_name, use_sudo=True)
+put('nginx.conf', '/etc/nginx/conf.d/%s.conf' % project_name, use_sudo=True)
 
-print green('Deployment complete!', bold=True)
+# Reload
+print(red('\nReloading...', bold=True))
+sudo('systemctl reload uwsgi')
+sudo('systemctl reload nginx')
+run('systemctl status -n0 uwsgi')
+run('systemctl status -ln2 nginx')
