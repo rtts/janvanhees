@@ -1,7 +1,5 @@
 from django.conf.global_settings import TEMPLATE_CONTEXT_PROCESSORS
-
 import os
-# Build paths inside the project like this: os.path.join(BASE_DIR, ...)
 BASE_DIR = os.path.dirname(os.path.dirname(__file__))
 
 try:
@@ -9,6 +7,9 @@ try:
     DEBUG = False
 except ImportError:
     DEBUG = True
+
+ADMINS = (('JJ', 'jj@rtts.eu'),)
+SERVER_EMAIL = 'janvanhees@rtts.eu'
 
 SECRET_KEY            = '-pz6gbp2(=c$fme)#!)3$rqw*x))&92n3aml+hmvfakog6s$l)'
 TEMPLATE_DEBUG        = DEBUG
@@ -25,6 +26,11 @@ MEDIA_URL             = "/media/"
 CKEDITOR_UPLOAD_PATH  = "uploads/"
 CKEDITOR_JQUERY_URL   = '//ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js'
 TEMPLATE_DIRS         = [os.path.join(BASE_DIR, 'templates')]
+LANGUAGE_CODE         = 'en-us'
+TIME_ZONE             = 'Europe/Amsterdam'
+USE_I18N              = True
+USE_L10N              = True
+USE_TZ                = True
 
 INSTALLED_APPS = (
     'ckeditor',
@@ -60,12 +66,6 @@ DATABASES = {
         'USER': 'janvanhees',
     }
 }
-
-LANGUAGE_CODE = 'en-us'
-TIME_ZONE     = 'UTC'
-USE_I18N      = True
-USE_L10N      = True
-USE_TZ        = True
 
 CKEDITOR_CONFIGS = {
     'default': {
