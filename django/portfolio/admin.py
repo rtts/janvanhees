@@ -45,7 +45,7 @@ class CategoryAdmin(FunkySaveAdmin):
     save_on_top = True
     view_on_site = False
     form = CategoryForm
-    fields = ('name', 'short_name', 'visible', 'projects', 'description', 'sidebar')
+    fields = ('name', 'short_name', 'meta_title', 'meta_keywords', 'meta_description', 'visible', 'projects', 'description', 'sidebar')
     prepopulated_fields = {"short_name": ("name",)}
     list_display = ('visible', 'name', projects, description)
     list_display_links = ('name',)

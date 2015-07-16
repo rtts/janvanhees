@@ -13,6 +13,9 @@ def photopath(instance, filename):
 class Category(Sortable):
     name = models.CharField(max_length=255)
     short_name = models.SlugField(unique=True)
+    meta_title = models.CharField(max_length=255, help_text='This will also be the page title', blank=True)
+    meta_keywords = models.TextField(blank=True)
+    meta_description = models.TextField(blank=True)
     visible = models.BooleanField(default=True)
     description = RichTextField(blank=True)
     sidebar = RichTextField(blank=True)
@@ -40,9 +43,11 @@ class Category(Sortable):
 class Project(Sortable):
     created = models.DateTimeField(auto_now_add=True)
     modified = models.DateTimeField(auto_now=True)
-
     title = models.CharField(max_length=255)
     short_name = models.SlugField(unique=True)
+    meta_title = models.CharField(max_length=255, help_text='This will also be the page title', blank=True)
+    meta_keywords = models.TextField(blank=True, help_text='These will be appended to the category keywords')
+    meta_description = models.TextField(blank=True)
     icon = models.ImageField(upload_to=iconpath, blank=True)
     categories = models.ManyToManyField("Category", blank=True, related_name="projects")
     description = RichTextField(blank=True)

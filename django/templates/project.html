@@ -1,7 +1,13 @@
 {% extends 'base.html'%}
 {% load static %}
 
+{% block title %}
+  {{project.meta_title}}
+{% endblock %}
+
 {% block extrahead %}
+    <meta name="keywords" content="{{category.meta_keywords}} {{project.meta_keywords}}">
+    <meta name="description" content="{{project.meta_description}}">
     <link rel="stylesheet" type="text/css" href="{% static 'slick.css' %}"/>
 {% endblock %}
 
