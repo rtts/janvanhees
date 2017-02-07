@@ -1,6 +1,5 @@
-from django.conf.global_settings import TEMPLATE_CONTEXT_PROCESSORS
 import os
-BASE_DIR = os.path.dirname(os.path.dirname(__file__))
+PROJECT_DIR = os.path.dirname(__file__)
 
 try:
     import uwsgi
@@ -12,21 +11,19 @@ ADMINS = (('JJ', 'jj@rtts.eu'),)
 SERVER_EMAIL = 'janvanhees@rtts.eu'
 
 SECRET_KEY            = '-pz6gbp2(=c$fme)#!)3$rqw*x))&92n3aml+hmvfakog6s$l)'
-TEMPLATE_DEBUG        = DEBUG
 ALLOWED_HOSTS         = ['localhost', 'janvanhees.created.today', 'www.atelierjanvanhees.nl']
 STATIC_URL            = '/static/'
 GRAPPELLI_ADMIN_TITLE = 'Jan van Hees Administration'
 ROOT_URLCONF          = 'project.urls'
 WSGI_APPLICATION      = 'project.wsgi.application'
 STATIC_ROOT           = '/srv/janvanhees/static'
-STATICFILES_DIRS      = (os.path.join(BASE_DIR, "files"),)
+STATICFILES_DIRS      = (os.path.join(PROJECT_DIR, "static"),)
 STATIC_URL            = "/static/"
 MEDIA_ROOT            = '/srv/janvanhees/media'
 MEDIA_URL             = "/media/"
 CKEDITOR_UPLOAD_PATH  = "uploads/"
 CKEDITOR_JQUERY_URL   = '//ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js'
-TEMPLATE_DIRS         = [os.path.join(BASE_DIR, 'templates')]
-LANGUAGE_CODE         = 'en-us'
+LANGUAGE_CODE         = 'NL'
 TIME_ZONE             = 'Europe/Amsterdam'
 USE_I18N              = True
 USE_L10N              = True
@@ -34,8 +31,10 @@ USE_TZ                = True
 
 INSTALLED_APPS = (
     'ckeditor',
-    'adminsortable',
-    'django_extensions',
+    'ckeditor_uploader',
+    'embed_video',
+#    'adminsortable',
+#    'django_extensions',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -45,6 +44,22 @@ INSTALLED_APPS = (
     'portfolio',
 )
 
+TEMPLATES = [
+    {
+        'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        'DIRS': [os.path.join(PROJECT_DIR, 'templates')],
+        'APP_DIRS': True,
+        'OPTIONS': {
+            'context_processors': [
+                'django.template.context_processors.debug',
+                'django.template.context_processors.request',
+                'django.contrib.auth.context_processors.auth',
+                'django.contrib.messages.context_processors.messages',
+            ],
+        },
+    },
+]
+
 MIDDLEWARE_CLASSES = (
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -53,10 +68,6 @@ MIDDLEWARE_CLASSES = (
     'django.contrib.auth.middleware.SessionAuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-)
-
-TEMPLATE_CONTEXT_PROCESSORS += (
-    'django.core.context_processors.request',
 )
 
 DATABASES = {
@@ -81,6 +92,7 @@ CKEDITOR_CONFIGS = {
             ],
         'toolbar': 'Full',
         'height': 400,
-        'width': '100%'
-        }
+        'width': '100%',
+        'allowedContent': True, # this allows iframes, embeds, scripts, etc...
     }
+}

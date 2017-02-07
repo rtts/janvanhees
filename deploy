@@ -9,7 +9,7 @@ env.host_string = 'atelierjanvanhees.nl'
 # Transfer files
 print(red('\nTransferring files...', bold=True))
 env.user = 'www'
-local('rsync -av --delete django/ %s@%s:%s' % (env.user, env.host_string, project_name))
+local('rsync -avL --delete ./ %s@%s:%s' % (env.user, env.host_string, project_name))
 
 # Initialize virtualenv
 print(red('\nCreating the Python 3 virtualenv...', bold=True))

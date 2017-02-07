@@ -1,0 +1,40 @@
+{% load static %}
+{% load embed_video_tags %}
+
+<!doctype html>
+<html>
+  <head>
+    <title>{% block title %}{{welkom.meta_title}}{% endblock %}</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <link rel="stylesheet" type="text/css" href="{% static 'main1.css' %}"/>
+    {% block extrahead %}
+      <meta name="keywords" content="{{welkom.meta_keywords}}">
+      <meta name="description" content="{{welkom.meta_description}}">
+    {% endblock %}
+  </head>
+  <body>
+
+    <main class="homepage">
+
+      <header>
+        <h1><a href="/">Atelier <b>Jan van Hees</b></a></h1>
+      </header>
+
+      <article>
+        {% for element in elements %}
+          <section>
+            {% if element.video %}
+              <div style='position: relative; width: 100%; height: 0px; padding-bottom: 60%;'>
+                {% video element.video 'huge' %}
+              </div>
+            {% endif %}
+          </section>
+        {% endfor %}
+      </article>
+
+      <footer>
+      </footer>
+    </main>
+  </body>
+</html>

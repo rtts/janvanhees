@@ -41,7 +41,7 @@ img.graph {
 }
 
 input[type=text] {
-    width: 50%;
+  //width: 50%;
 }
 
 select[multiple] {
