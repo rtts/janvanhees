@@ -5,7 +5,6 @@ from django.utils.text import Truncator
 from django.shortcuts import redirect
 from django.utils.safestring import mark_safe
 from portfolio.models import *
-from portfolio.forms import CategoryForm
 
 def description(thing):
     return Truncator(strip_tags(thing.description)).words(50)
@@ -40,8 +39,7 @@ class ElementAdmin(FunkySaveAdmin):
 class CategoryAdmin(FunkySaveAdmin):
     save_on_top = True
     view_on_site = False
-    form = CategoryForm
-    fields = ('name', 'short_name', 'meta_title', 'meta_keywords', 'meta_description', 'visible', 'description', 'sidebar')
+    fields = ('order', 'name', 'short_name', 'meta_title', 'meta_keywords', 'meta_description', 'visible', 'description', 'sidebar')
     prepopulated_fields = {"short_name": ("name",)}
     list_display = ('visible', 'name', 'show_projects', description)
     list_display_links = ('name',)
@@ -49,12 +47,6 @@ class CategoryAdmin(FunkySaveAdmin):
     def show_projects(self, category):
         return mark_safe(', '.join(['<a href="../project/{}/change/">{}</a>'.format(p.pk, p.title) for p in category.projects.all()]))
     show_projects.short_description = 'projecten'
-
-    def has_delete_permission(self, request, obj=None):
-        if obj and obj.short_name == 'welkom':
-            return False
-        else:
-            return True
 
 class ProjectAdmin(FunkySaveAdmin):
     save_on_top = True
@@ -76,10 +68,6 @@ class ProjectAdmin(FunkySaveAdmin):
     def show_categories(self, project):
         return ', '.join(project.categories.values_list('name', flat=True))
     show_categories.short_description = 'categorieën'
-
-    # I don't remember what this does
-    # def to_field_allowed(self, request, to_field):
-    #     return True
 
 admin.site.register(Category, CategoryAdmin)
 admin.site.register(Project, ProjectAdmin)

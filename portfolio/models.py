@@ -24,17 +24,7 @@ class Category(NumberedModel):
     sidebar = RichTextUploadingField('rechterkolom', blank=True)
 
     def get_absolute_url(self):
-        if self.short_name == 'welkom':
-            return '/'
-        else:
-            return reverse('category', args=[self.short_name])
-
-    def delete(self, *args, **kwargs):
-        '''
-        Prevent deletion of 'welkom' category
-        '''
-        if not self.short_name == 'welkom':
-            super(Category, self).delete(*args, **kwargs)
+        return reverse('category', args=[self.short_name])
 
     def __str__(self):
         return self.name
@@ -87,9 +77,7 @@ class Photo(NumberedModel):
 class HomepageElement(NumberedModel):
     order = models.PositiveIntegerField('positie', blank=True)
     image = models.ImageField('afbeelding', blank=True)
-    video = EmbedVideoField(help_text='Plak hier een YouTube of Vimeo link', blank=True)
     url = models.URLField(blank=True)
-    text = RichTextField('tekst', blank=True)
 
     def get_absolute_url(self):
         return '/nieuwehomepage/'

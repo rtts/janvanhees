@@ -1,5 +1,4 @@
 {% load static %}
-{% load embed_video_tags %}
 
 <!doctype html>
 <html>
@@ -7,7 +6,8 @@
     <title>{% block title %}{{welkom.meta_title}}{% endblock %}</title>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <link rel="stylesheet" type="text/css" href="{% static 'main1.css' %}"/>
+    <link rel="stylesheet" type="text/css" href="{% static 'homepage1.css' %}"/>
+    <link rel="stylesheet" type="text/css" href="/static/slick/slick.css"/>
     {% block extrahead %}
       <meta name="keywords" content="{{welkom.meta_keywords}}">
       <meta name="description" content="{{welkom.meta_description}}">
@@ -15,26 +15,62 @@
   </head>
   <body>
 
-    <main class="homepage">
+    <header>
+      <h1><a href="{{welkom.get_absolute_url}}">Atelier <b>Jan van Hees</b></a></h1>
+      <h2>handgemaakte meubelen in edele houtsoorten</h2>
+      <div class="socialmedia">
+        <a target="_blank" href="https://www.instagram.com/jan_furnituredesign/"><img height="32" src="{% static 'instagram1.png' %}"></a>
+        <a target="_blank" href="https://nl.pinterest.com/janvhees/my-work/"><img height="32" src="{% static 'pinterest1.png' %}"></a>
+        <a target="_blank" href="mailto:info@atelierjanvanhees.nl"><img height="32" src="{% static 'mail.png' %}"></a>
+      </div>
+      <hr class="open">
+    </header>
 
-      <header>
-        <h1><a href="/">Atelier <b>Jan van Hees</b></a></h1>
-      </header>
-
-      <article>
-        {% for element in elements %}
-          <section>
-            {% if element.video %}
-              <div style='position: relative; width: 100%; height: 0px; padding-bottom: 60%;'>
-                {% video element.video 'huge' %}
-              </div>
-            {% endif %}
+    <main onclick="window.location.href='{{welkom.get_absolute_url}}'">
+      {% for element in elements %}
+        {% if element.image %}
+          <section style="background-image: url('{{element.image.url}}');">
           </section>
-        {% endfor %}
-      </article>
-
-      <footer>
-      </footer>
+        {% endif %}
+      {% endfor %}
     </main>
+
+    <footer onclick="window.location.href='{{welkom.get_absolute_url}}'">
+      <ul class="navigation">
+        {% for cat in categories %}
+          <li><a href="{{cat.get_absolute_url}}">{{cat.name}}</a></li>
+        {% endfor %}
+      </ul>
+      <hr class="closed">
+    </footer>
+
+    <script src="{% static 'jquery.min.js' %}"></script>
+    <script type="text/javascript" src="/static/slick/slick.min.js"></script>
+    <script>
+      $('main').slick({
+          slidesToShow: 1,
+          slidesToScroll: 1,
+          autoplay: true,
+          arrows: false,
+          pauseOnFocus: false,
+          pauseOnHover: false,
+          draggable: false,
+          autoplaySpeed: 7000,
+          speed: 2000,
+      });
+    </script>
+    <script type="text/javascript">
+      var _paq = _paq || [];
+      _paq.push(['trackPageView']);
+      _paq.push(['enableLinkTracking']);
+      (function() {
+          var u="//dashboard.rtts.eu/";
+          _paq.push(['setTrackerUrl', u+'piwik.php']);
+          _paq.push(['setSiteId', 2]);
+          var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+          g.type='text/javascript'; g.async=true; g.defer=true; g.src=u+'piwik.js'; s.parentNode.insertBefore(g,s);
+      })();
+    </script>
+    <noscript><p><img src="//dashboard.rtts.eu/piwik.php?idsite=2" style="border:0;" alt="" /></p></noscript>
   </body>
 </html>

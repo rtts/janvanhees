@@ -37,17 +37,20 @@
 {% endblock %}
 
 {% block extrascript %}
-    <script src="{% static 'slick.js' %}"></script>
-    <script>
-      $(document).ready(function(){
+  <script src="{% static 'slick.js' %}"></script>
+  <script>
+    $(document).ready(function(){
         $('.slider').slick({
-          infinite: false,
-          arrows: true,
-          prevArrow: '<a href="" class="vorige">&lt; vorige foto</a>',
-          nextArrow: '<a href="" class="volgende">volgende foto &gt;</a>',
-          dots: true,
-          adaptiveHeight: true
+            infinite: true,
+            arrows: true,
+            prevArrow: '<a href="" class="vorige">&lt; vorige foto</a>',
+            nextArrow: '<a href="" class="volgende">volgende foto &gt;</a>',
+            dots: true,
+            adaptiveHeight: true,
+            autoplay: true,
+            autoplaySpeed: 4000,
+            speed: 1000,
         });
-      });
-    </script>
+    });
+  </script>
 {% endblock %}
