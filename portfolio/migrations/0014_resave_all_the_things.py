@@ -8,10 +8,16 @@ def forwards_func(apps, schema_editor):
     '''Trigger renumbering by saving one object of each numbered set'''
 
     from portfolio.models import Category, Project
-    Category.objects.first().save()
-    Project.objects.first().save()
+
+    if Category.objects.exists():
+        Category.objects.first().save()
+
+    if Project.objects.exists():
+        Project.objects.first().save()
+
     for p in Project.objects.all():
-        p.photos.first().save()
+        if p.photos.exists():
+            p.photos.first().save()
 
 class Migration(migrations.Migration):
 
