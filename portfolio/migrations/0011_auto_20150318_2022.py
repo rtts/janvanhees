@@ -14,6 +14,6 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='photo',
             name='project',
-            field=models.ForeignKey(to='portfolio.Project', related_name='photos'),
+            field=models.ForeignKey(to='portfolio.Project', related_name='photos', on_delete=models.CASCADE),
         ),
     ]

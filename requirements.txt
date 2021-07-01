@@ -1,14 +1,13 @@
 certifi==2017.4.17
 chardet==3.0.4
-Django==1.11.17
-django-ckeditor==5.2.2
+Django==2.2.24
+django-ckeditor==6.1.0
 django-embed-video==1.1.2
+django-simplecms==1.0.5
 idna==2.5
 olefile==0.44
-Pillow==4.1.1
 pkg-resources==0.0.0
-psycopg2==2.7.1 --no-binary psycopg2
+psycopg2==2.8.6
 pytz==2017.2
 requests==2.17.3
 urllib3==1.21.1
-git+https://github.com/JaapJoris/django-numberedmodel.git

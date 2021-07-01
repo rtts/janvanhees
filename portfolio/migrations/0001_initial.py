@@ -65,7 +65,7 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='photo',
             name='project',
-            field=models.ForeignKey(to='portfolio.Project'),
+            field=models.ForeignKey(to='portfolio.Project', on_delete=models.CASCADE),
             preserve_default=True,
         ),
     ]

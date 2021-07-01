@@ -1,9 +1,9 @@
 from django.db import models
 from django.core.exceptions import ValidationError
-from django.core.urlresolvers import reverse
+from django.urls import reverse
 from ckeditor.fields import RichTextField
 from ckeditor_uploader.fields import RichTextUploadingField
-from numberedmodel.models import NumberedModel
+from cms.mixins import Numbered
 from embed_video.fields import EmbedVideoField
 from project.settings import MEDIA_ROOT
 
@@ -12,7 +12,7 @@ def iconpath(instance, filename):
 def photopath(instance, filename):
     return '/'.join([instance.project.short_name, filename])
 
-class Category(NumberedModel):
+class Category(Numbered, models.Model):
     order = models.PositiveIntegerField('positie')
     name = models.CharField('naam', max_length=255)
     short_name = models.SlugField('URL', unique=True)
@@ -34,7 +34,7 @@ class Category(NumberedModel):
         verbose_name_plural = 'categorieën'
         ordering = ['order']
 
-class Project(NumberedModel):
+class Project(Numbered, models.Model):
     order = models.PositiveIntegerField('positie')
     created = models.DateTimeField('aangemaakt', auto_now_add=True)
     modified = models.DateTimeField('gewijzigd', auto_now=True)
@@ -57,11 +57,11 @@ class Project(NumberedModel):
         verbose_name_plural = 'projecten'
         ordering = ['order']
 
-class Photo(NumberedModel):
+class Photo(Numbered, models.Model):
     order = models.PositiveIntegerField('positie')
     source = models.ImageField('afbeelding', upload_to=photopath)
     caption = models.CharField('bijschrift', max_length=255, blank=True)
-    project = models.ForeignKey('Project', related_name='photos')
+    project = models.ForeignKey('Project', related_name='photos', on_delete=models.CASCADE)
 
     def number_with_respect_to(self):
         return self.project.photos.all()
@@ -74,7 +74,7 @@ class Photo(NumberedModel):
         verbose_name_plural = 'foto’s'
         ordering = ['order']
 
-class HomepageElement(NumberedModel):
+class HomepageElement(Numbered, models.Model):
     order = models.PositiveIntegerField('positie', blank=True)
     image = models.ImageField('afbeelding', blank=True)
     url = models.URLField(blank=True)

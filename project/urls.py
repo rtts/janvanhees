@@ -7,7 +7,7 @@ import portfolio.views
 
 urlpatterns = [
     url(r'^$',                   portfolio.views.homepage, name='homepage'),
-    url(r'^admin/',              include(admin.site.urls)),
+    url(r'^admin/',              admin.site.urls),
     url(r'^ckeditor/',           include(ckeditor_uploader.urls)),
     url(r'^([^/]+)/$',           portfolio.views.category, name='category'),
     url(r'^projecten/([^/]+)/$', portfolio.views.project, name='project'),
