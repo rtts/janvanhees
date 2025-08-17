@@ -10,7 +10,7 @@ except ImportError:
 ADMINS = (('JJ', 'jj@rtts.eu'),)
 SERVER_EMAIL = 'janvanhees@rtts.eu'
 
-SECRET_KEY            = '-pz6gbp2(=c$fme)#!)3$rqw*x))&92n3aml+hmvfakog6s$l)'
+SECRET_KEY            = '-pz6gbp2(=c$fme)#!)3$rqw*x))&92n3aml+hmvfakog6s$l)'  # revoked
 ALLOWED_HOSTS         = ['localhost', 'janvanhees.created.today', 'www.atelierjanvanhees.nl']
 STATIC_URL            = '/static/'
 GRAPPELLI_ADMIN_TITLE = 'Jan van Hees Administration'
